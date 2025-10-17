@@ -151,6 +151,11 @@ def create_github_repo_and_push(local_dir: Path, repo_name: str, commit_message=
 
     # 2) init local git and push
     run_cmd([GIT_BIN, "init"], cwd=str(local_dir))
+
+    # FIX: Set identity before committing
+    run_cmd([GIT_BIN, "config", "user.email", f"{GITHUB_USER}@users.noreply.github.com"], cwd=str(local_dir))
+    run_cmd([GIT_BIN, "config", "user.name", GITHUB_USER], cwd=str(local_dir))
+
     run_cmd([GIT_BIN, "add", "."], cwd=str(local_dir))
     run_cmd([GIT_BIN, "commit", "-m", commit_message], cwd=str(local_dir))
     remote_url = f"https://{GITHUB_USER}:{GITHUB_TOKEN}@github.com/{GITHUB_USER}/{repo_name}.git"
